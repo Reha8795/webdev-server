@@ -44,4 +44,8 @@ export default function AccountRoutes(app) {
     res.json(users);
   });
   app.get("/api/users/:userId", async (req, res) => res.json(await dao.findUserById(req.params.userId)));
+  app.post("/api/users", async (req, res) => {
+    const user = await dao.createUser({ username: `user${Date.now()}`, password: "123", role: "STUDENT", ...req.body });
+    res.json(user);
+  });
 }
