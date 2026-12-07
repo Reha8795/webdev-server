@@ -33,6 +33,7 @@ export default function AccountRoutes(app) {
   app.post("/api/users/signout", signout);
   app.post("/api/users/profile", profile);
   app.put("/api/users/:userId", updateUser);
+  app.delete("/api/users/:userId", async (req, res) => { await dao.deleteUser(req.params.userId); res.sendStatus(200); });
   app.get("/api/users", async (req, res) => {
     const { role, name } = req.query;
     let users = await dao.findAllUsers();
