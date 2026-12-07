@@ -10,4 +10,6 @@ export default function EnrollmentRoutes(app) {
   });
   app.get("/api/users/:uid/enrollments", async (req, res) =>
     res.json(await dao.findEnrollmentsForUser(req.params.uid)));
+  app.get("/api/courses/:cid/users", async (req, res) =>
+    res.json(await dao.findEnrolledUsers(req.params.cid)));
 }
