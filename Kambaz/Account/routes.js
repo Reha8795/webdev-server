@@ -33,5 +33,15 @@ export default function AccountRoutes(app) {
   app.post("/api/users/signout", signout);
   app.post("/api/users/profile", profile);
   app.put("/api/users/:userId", updateUser);
-  app.get("/api/users", async (req, res) => res.json(await dao.findAllUsers()));
+  app.get("/api/users", async (req, res) => {
+    const { role, name } = req.query;
+    let users = await dao.findAllUsers();
+    if (role) users = users.filter((u) => u.role === role);
+    if (name) {
+      const n = String(name).toLowerCase();
+      users = users.filter((u) => (`${u.firstName || ""} ${u.lastName || ""}`).toLowerCase().includes(n));
+    }
+    res.json(users);
+  });
+  app.get("/api/users/:userId", async (req, res) => res.json(await dao.findUserById(req.params.userId)));
 }
